@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Hostel Management System (v2) - Akash Sanjeev</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>e-Hostel Management System</h1>
+    <p>Project ID: SCA2701-087 | Created by Akash Sanjeev (ID: 12523591)</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Simple Summary Bar -->
+    <section class="stats-bar">
+      <span>Total Rooms: <b id="totalRooms">20</b></span>
+      <span>Occupied: <b id="occupiedCount">0</b></span>
+      <span>Available: <b id="availableCount">20</b></span>
+    </section>
+
+    <!-- Main 2-Column Layout: Form + Room Grid -->
+    <div class="top-grid">
+
+      <!-- Add / Edit Student Form -->
+      <section class="card">
+        <h2 id="formTitle">Allot Hostel Room</h2>
+        <form id="hostelForm">
+          <input type="hidden" id="editId" value="">
+
+          <label for="name">Student Name</label>
+          <input type="text" id="name" placeholder="Enter full name" required>
+
+          <label for="rollNo">Roll Number</label>
+          <input type="text" id="rollNo" placeholder="e.g. BCA-301" required>
+
+          <div class="row-2">
+            <div>
+              <label for="course">Course</label>
+              <select id="course" required>
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="BBA">BBA</option>
+                <option value="MCA">MCA</option>
+              </select>
+            </div>
+            <div>
+              <label for="roomNo">Room Number</label>
+              <input type="text" id="roomNo" placeholder="e.g. A-101" required>
+            </div>
+          </div>
+
+          <label for="feeStatus">Fee Status</label>
+          <select id="feeStatus">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+          </select>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn-primary">Allot Room</button>
+            <button type="button" id="cancelBtn" class="btn-secondary" style="display:none;">Cancel</button>
+          </div>
+          <p id="message" class="message"></p>
+        </form>
+      </section>
+
+      <!-- Visual Room Availability Map -->
+      <section class="card">
+        <h2>Room Availability Map</h2>
+        <p class="hint">Click any green (available) room to select it in the form.</p>
+        <div id="roomGrid" class="room-grid"></div>
+        <div class="legend">
+          <span><i class="dot free"></i> Available</span>
+          <span><i class="dot taken"></i> Occupied</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Hostel Records Table -->
+    <section class="card">
+      <div class="table-toolbar">
+        <h2>Hostel Student Records</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search name, roll no, or room...">
+          <select id="feeFilter">
+            <option value="All">All Fees</option>
+            <option value="Paid">Paid Only</option>
+            <option value="Pending">Pending Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student Name</th>
+              <th>Roll No</th>
+              <th>Course</th>
+              <th>Room No</th>
+              <th>Fee Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyMsg" class="empty-msg">No matching student records found.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>e-Hostel Management System (v2) | Akash Sanjeev (ID: 12523591) | HTML, CSS, JavaScript &amp; Python (JSON file storage, No Database)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
